@@ -1,0 +1,14 @@
+{% extends 'movies/base.html' %}
+
+{% block content %}
+<div class="card p-4 shadow text-center">
+    <h3>⚠️ ลบหนัง</h3>
+    <p>คุณแน่ใจว่าจะลบ "<b>{{ movie.title }}</b>" ?</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button class="btn btn-danger">ยืนยันลบ</button>
+        <a href="/" class="btn btn-secondary">ยกเลิก</a>
+    </form>
+</div>
+{% endblock %}

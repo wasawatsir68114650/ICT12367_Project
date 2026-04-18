@@ -1,0 +1,16 @@
+{% extends 'movies/base.html' %}
+
+{% block content %}
+<h2>✏️ แก้ไขหนัง</h2>
+
+<form method="POST" class="card p-3 shadow">
+    {% csrf_token %}
+    <input name="title" value="{{ movie.title }}" class="form-control mb-2">
+    <input name="genre" value="{{ movie.genre }}" class="form-control mb-2">
+    <input name="release_year" value="{{ movie.release_year }}" class="form-control mb-2">
+    <input name="rating" value="{{ movie.rating }}" class="form-control mb-2">
+    <textarea name="description" class="form-control mb-2">{{ movie.description }}</textarea>
+
+    <button class="btn btn-warning">บันทึก</button>
+</form>
+{% endblock %}

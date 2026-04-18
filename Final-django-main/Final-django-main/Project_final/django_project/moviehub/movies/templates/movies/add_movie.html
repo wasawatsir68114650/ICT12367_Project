@@ -1,0 +1,16 @@
+{% extends 'movies/base.html' %}
+
+{% block content %}
+<h2>➕ เพิ่มหนัง</h2>
+
+<form method="POST" class="card p-3 shadow">
+    {% csrf_token %}
+    <input name="title" class="form-control mb-2" placeholder="ชื่อหนัง">
+    <input name="genre" class="form-control mb-2" placeholder="ประเภท">
+    <input name="release_year" class="form-control mb-2" placeholder="ปี">
+    <input name="rating" class="form-control mb-2" placeholder="คะแนน">
+    <textarea name="description" class="form-control mb-2" placeholder="รายละเอียด"></textarea>
+
+    <button class="btn btn-success">บันทึก</button>
+</form>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'movies/base.html' %}
+
+{% block content %}
+<h2 class="mb-4">🎬 Movie Collection</h2>
+
+<form method="GET" class="row g-2 mb-4">
+    <div class="col-md-4">
+        <input type="text" name="q" class="form-control" placeholder="🔍 ค้นหาชื่อหนัง">
+    </div>
+    <div class="col-md-4">
+        <input type="text" name="genre" class="form-control" placeholder="🎭 ประเภท">
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100">ค้นหา</button>
+    </div>
+</form>
+
+<a href="/add/" class="btn btn-success mb-4">➕ เพิ่มหนังใหม่</a>
+
+<div class="row">
+{% for movie in movies %}
+    <div class="col-md-4">
+        <a href="/movie/{{ movie.id }}/" style="text-decoration:none; color:inherit;">
+            <div class="card p-3 mb-4">
+                <h5 class="fw-bold">{{ movie.title }}</h5>
+                <p>🎭 {{ movie.genre }}</p>
+                <p>📅 {{ movie.release_year }}</p>
+                <p>⭐ {{ movie.rating }}/10</p>
+            </div>
+        </a>
+    </div>
+{% endfor %}
+
+{% if not movies %}
+    <div class="text-center mt-5">
+        <h4>😢 ยังไม่มีหนังในระบบ</h4>
+        <p>ลองเพิ่มหนังดูสิ!</p>
+    </div>
+{% endif %}
+
+{% endblock %}

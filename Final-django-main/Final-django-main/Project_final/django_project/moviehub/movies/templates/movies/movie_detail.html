@@ -1,0 +1,17 @@
+{% extends 'movies/base.html' %}
+
+{% block content %}
+<div class="card p-4 shadow">
+    <h2 class="mb-3">{{ movie.title }}</h2>
+
+    <p>🎭 ประเภท: {{ movie.genre }}</p>
+    <p>📅 ปี: {{ movie.release_year }}</p>
+    <p>⭐ คะแนน: {{ movie.rating }}/10</p>
+
+    <hr>
+
+    <p>{{ movie.description }}</p>
+
+    <a href="/" class="btn btn-secondary mt-3">⬅️ กลับ</a>
+</div>
+{% endblock %}
